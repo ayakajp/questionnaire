@@ -319,8 +319,8 @@
           <!-- 定量項目②：納得感・妥当性 -->
           <div class="rating-card">
             <label>
-              納得感・妥当性：提示された理由文は、この作品の説明として妥当・納得できると感じましたか？
-              <span class="en-sub">Plausibility &amp; Validity: Does the rationale feel appropriate and convincing as an explanation of this artwork?</span>
+              提示された理由文は、この作品の説明として妥当・納得できると感じましたか？
+              <span class="en-sub">Plausibility &amp; Does the rationale feel appropriate and convincing as an explanation of this artwork?</span>
             </label>
             <div class="scale-wrap">
               <div class="scale-dots" id="scaleDots_plausibility_score"></div>
@@ -334,8 +334,8 @@
           <!-- 定量項目③：信頼感・もっともらしさ -->
           <div class="rating-card">
             <label>
-              信頼感・もっともらしさ：提示された説明は、信頼できる（もっともらしい）と感じましたか？
-              <span class="en-sub">Trustworthiness &amp; Credibility: Does the presented explanation feel reliable / plausible?</span>
+              提示された説明は、信頼できる（もっともらしい）と感じましたか？
+              <span class="en-sub">Trustworthiness &amp; Does the presented explanation feel reliable / plausible?</span>
             </label>
             <div class="scale-wrap">
               <div class="scale-dots" id="scaleDots_trust_score"></div>
@@ -349,8 +349,8 @@
           <!-- 定量項目④：新しい気づき -->
           <div class="rating-card">
             <label>
-              新しい気づき：自分では気づかなかった視点や見方を得られましたか？
-              <span class="en-sub">New Insights: Did you gain perspectives or ways of viewing that you hadn't noticed?</span>
+              自分では気づかなかった視点や見方を得られましたか？
+              <span class="en-sub">Did you gain perspectives or ways of viewing that you hadn't noticed?</span>
             </label>
             <div class="scale-wrap">
               <div class="scale-dots" id="scaleDots_insight_score"></div>
@@ -392,16 +392,16 @@
     const IMAGE_BASE_DIR = "./images/";
 
     const ARTWORKS = [
-      { id: 1,  csvLine: 6,   artist: "edvard-munch",        file: "edvard-munch_nude-i-1913.jpg", correct: false, expected: "amusement",   predicted: "contentment", reasoning: "The colors are bright and it looks like an abstract image of someone content. It makes me feel at ease." },
-      { id: 2,  csvLine: 9,   artist: "umberto-boccioni",     file: "umberto-boccioni_farmers-at-work-risaiole-1908.jpg", correct: false, expected: "amusement",   predicted: "sadness",     reasoning: "The colors are very muted and it looks like a sad scene. It also has an overall feeling of being chaotic." },
-      { id: 3,  csvLine: 66,  artist: "george-segal",         file: "george-segal_resting-dancer.jpg", correct: true,  expected: "amusement",   predicted: "amusement",   reasoning: "The color scheme and composition are very light and airy which makes me feel amused. It also looks like it could be an abstract representation of a human figure." },
-      { id: 4,  csvLine: 75,  artist: "eric-fischl",          file: "eric-fischl_the-start-of-a-fairy-tale.jpg", correct: false, expected: "amusement",   predicted: "anger",       reasoning: "The colors are very jarring and it looks like an angry scene to me. It doesn't have any clear meaning or purpose which makes me frustrated." },
-      { id: 5,  csvLine: 195, artist: "ivan-bilibin",         file: "ivan-bilibin_ilya-muromets-1902.jpg", correct: true,  expected: "anger",       predicted: "anger",       reasoning: "The colors are very dark and it looks like an angry scene to me. It doesn't have much detail either which makes it more frustrating." },
-      { id: 6,  csvLine: 205, artist: "nicholas-roerich",     file: "nicholas-roerich_himalayas-turquoise-lake-1936.jpg", correct: true,  expected: "awe",         predicted: "awe",         reasoning: "The colors are very bright and it gives off an impression of awe. The composition also looks like something out of a dream." },
-      { id: 7,  csvLine: 302, artist: "gulacsy-lajos",        file: "gulacsy-lajos_emily-1903.jpg", correct: false, expected: "contentment", predicted: "amusement",   reasoning: "The colors are bright and it looks like an interesting composition. It makes me feel amused because of its simplicity." },
-      { id: 8,  csvLine: 399, artist: "aristarkh-lentulov",   file: "aristarkh-lentulov_street-in-sergiev-posad(1).jpg", correct: true,  expected: "contentment", predicted: "contentment", reasoning: "The colors are bright and it looks like an interesting scene. It makes me feel content because of its simplicity." },
-      { id: 9,  csvLine: 573, artist: "edward-ruscha",        file: "edward-ruscha_pay-nothing-until-april-2003.jpg", correct: true,  expected: "excitement",  predicted: "excitement",  reasoning: "The bright colors and bold font make this image feel very exciting to me. It also feels like it has some sort of meaning behind it." },
-      { id: 10, csvLine: 651, artist: "paul-feeley",          file: "paul-feeley_the-other-side-1957.jpg", correct: false, expected: "fear",        predicted: "excitement",  reasoning: "The bright colors and simple shapes are very pleasing to look at. It feels like an exciting image." }
+      { id: 1,  csvLine: 6,   artist: "edvard-munch",        file: "edvard-munch_nude-i-1913.jpg", correct: false, expected: "amusement",   predicted: "満足 / contentment", reasoning: "色は明るく、満足している人の抽象的なイメージのように見えます。それは私に安心感を与えます。 / The colors are bright and it looks like an abstract image of someone content. It makes me feel at ease." },
+      { id: 2,  csvLine: 9,   artist: "umberto-boccioni",     file: "umberto-boccioni_farmers-at-work-risaiole-1908.jpg", correct: false, expected: "amusement",   predicted: "悲しみ / sadness",     reasoning: "色も落ち着いていて、悲しい光景に見えます。全体的に混沌とした印象もあります。 / The colors are very muted and it looks like a sad scene. It also has an overall feeling of being chaotic." },
+      { id: 3,  csvLine: 66,  artist: "george-segal",         file: "george-segal_resting-dancer.jpg", correct: true,  expected: "amusement",   predicted: "面白さ / amusement",   reasoning: "配色と構成がとても軽くて風通しが良くて、楽しい気分にさせてくれます。それは人間の姿を抽象的に表現したものであるようにも見えます。 / The color scheme and composition are very light and airy which makes me feel amused. It also looks like it could be an abstract representation of a human figure." },
+      { id: 4,  csvLine: 75,  artist: "eric-fischl",          file: "eric-fischl_the-start-of-a-fairy-tale.jpg", correct: false, expected: "amusement",   predicted: "怒り / anger",       reasoning: "色がとても不快で、私には怒っているシーンのように見えます。明確な意味や目的がないのでイライラします。 / The colors are very jarring and it looks like an angry scene to me. It doesn't have any clear meaning or purpose which makes me frustrated." },
+      { id: 5,  csvLine: 195, artist: "ivan-bilibin",         file: "ivan-bilibin_ilya-muromets-1902.jpg", correct: true,  expected: "anger",       predicted: "anger",       reasoning: "色がとても暗くて、怒っているシーンのように見えます。詳細もあまりないので、さらにイライラさせられます。 / The colors are very dark and it looks like an angry scene to me. It doesn't have much detail either which makes it more frustrating." },
+      { id: 6,  csvLine: 205, artist: "nicholas-roerich",     file: "nicholas-roerich_himalayas-turquoise-lake-1936.jpg", correct: true,  expected: "awe",         predicted: "awe",         reasoning: "色がとても鮮やかで、荘厳な印象を与えます。構図も夢に出てきそうです。 / The colors are very bright and it gives off an impression of awe. The composition also looks like something out of a dream." },
+      { id: 7,  csvLine: 302, artist: "gulacsy-lajos",        file: "gulacsy-lajos_emily-1903.jpg", correct: false, expected: "contentment", predicted: "面白さ / amusement",   reasoning: "色も鮮やかで、面白い構図に見えます。シンプルだからこそ面白いと感じます。 / The colors are bright and it looks like an interesting composition. It makes me feel amused because of its simplicity." },
+      { id: 8,  csvLine: 399, artist: "aristarkh-lentulov",   file: "aristarkh-lentulov_street-in-sergiev-posad(1).jpg", correct: true,  expected: "contentment", predicted: "満足 / contentment", reasoning: "色も鮮やかで、面白い景色になりそうです。シンプルだからこそ満足感が得られます。 / The colors are bright and it looks like an interesting scene. It makes me feel content because of its simplicity." },
+      { id: 9,  csvLine: 573, artist: "edward-ruscha",        file: "edward-ruscha_pay-nothing-until-april-2003.jpg", correct: true,  expected: "excitement",  predicted: "興奮 / excitement",  reasoning: "明るい色と大胆なフォントがこの画像をとても刺激的に感じさせます。これにも何か意味がありそうな気もします。 / The bright colors and bold font make this image feel very exciting to me. It also feels like it has some sort of meaning behind it." },
+      { id: 10, csvLine: 651, artist: "paul-feeley",          file: "paul-feeley_the-other-side-1957.jpg", correct: false, expected: "fear",        predicted: "興奮 / excitement",  reasoning: "鮮やかな色とシンプルな形がとても楽しいです。ワクワクするようなイメージですね。 / The bright colors and simple shapes are very pleasing to look at. It feels like an exciting image." }
     ];
 
     const METRIC_KEYS = [
