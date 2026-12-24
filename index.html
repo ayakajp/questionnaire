@@ -5,74 +5,196 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>卒業研究アンケート</title>
   <style>
-    body { font-family: sans-serif; max-width: 500px; margin: 30px auto; padding: 0 15px; }
+    body {
+      font-family: sans-serif;
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 20px;
+      color: #222;
+    }
+    h2 { margin-bottom: 18px; }
     .form-group { margin-bottom: 20px; }
-    label { display: block; margin-bottom: 5px; font-weight: bold; }
-    input, select, textarea, button { width: 100%; padding: 10px; box-sizing: border-box; }
-    button { background-color: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+      border-radius: 4px;
+      border: 1px solid #555;
+      font-size: 15px;
+    }
+    button {
+      background-color: #2090cc;
+      color: #fff;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
     button:disabled { background-color: #ccc; cursor: not-allowed; }
-    
-    /* 戻るボタン用のスタイル */
-    .btn-secondary { background-color: #6c757d; margin-bottom: 12px; }
-    
-    /* プログレスバー用CSS */
-    .progress-container { margin-bottom: 25px; }
-    .progress-text { text-align: right; font-size: 0.85em; color: #666; margin-bottom: 5px; font-weight: bold; }
-    .progress-bar-bg { background-color: #e9ecef; border-radius: 10px; height: 10px; overflow: hidden; }
-    .progress-bar-fill { background-color: #007bff; height: 100%; width: 33.3%; transition: width 0.3s ease; }
+    .btn-secondary { background-color: #6c757d; margin-bottom: 10px; }
+    .btn-row { display: flex; gap: 10px; margin-top: 14px; }
 
-    /* 画面切り替え用の表示制御 */
+    /* 二重プログレスバー（全体 / 作品別） */
+    .progress-wrap { margin-bottom: 24px; }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 22px;
+      border: 1px solid #333;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #16bcd6;
+      transition: width 0.25s ease;
+    }
+    .progress-label {
+      width: 110px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    /* 画面切り替え */
     .step { display: none; }
     .step.active { display: block; }
-    
-    #submittedMessage { display: none; padding: 20px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; }
+
+    /* 絵画＋質問の2カラムレイアウト */
+    .trial-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .trial-layout { grid-template-columns: 1fr; }
+    }
+    .artwork-panel img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      background: #fafafa;
+      border: 1px solid #ddd;
+    }
+    .info-box {
+      border: 1px solid #444;
+      padding: 12px 14px;
+      background: #fff;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .ai-label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #1f3864;
+    }
+
+    /* 0〜5の丸ボタン尺度 */
+    .scale-wrap { margin-top: 10px; }
+    .scale-dots {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 6px;
+    }
+    .scale-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      padding: 0;
+      background: #2090cc;
+      color: #fff;
+      font-weight: bold;
+      border: 3px solid transparent;
+    }
+    .scale-btn.selected {
+      background: #1f3864;
+      border-color: #ff9900;
+      transform: scale(1.06);
+    }
+    .scale-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 0 12px;
+    }
+
+    #submittedMessage {
+      display: none;
+      padding: 24px;
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+    }
   </style>
 </head>
 <body>
 
   <h2>卒業研究に関するアンケート</h2>
 
-  <!-- 1. 回答済みの場合に表示するメッセージ -->
+  <!-- 回答済み表示 -->
   <div id="submittedMessage">
     <p><strong>ご協力ありがとうございました。</strong></p>
     <p>この端末からは既に回答が送信されています。</p>
   </div>
 
-  <!-- 2. アンケートフォーム -->
   <form id="surveyForm">
-
-    <!-- プログレスバー表示部分 -->
-    <div class="progress-container">
-      <div id="progressText" class="progress-text">STEP 1 / 3</div>
-      <div class="progress-bar-bg">
-        <div id="progressBarFill" class="progress-bar-fill"></div>
+    <!-- 二重プログレスバー -->
+    <div class="progress-wrap">
+      <div class="progress-row">
+        <div class="progress-bar-bg">
+          <div id="overallBarFill" class="progress-bar-fill"></div>
+        </div>
+        <div id="overallProgressText" class="progress-label">STEP 1 / 3</div>
+      </div>
+      <div class="progress-row" id="trialProgressRow" style="display: none;">
+        <div class="progress-bar-bg">
+          <div id="trialBarFill" class="progress-bar-fill"></div>
+        </div>
+        <div id="trialProgressText" class="progress-label">作品 1 / 10</div>
       </div>
     </div>
 
-    <!-- 【STEP 1】同意画面 -->
-    <div id="step1" class="step active">
-      <div style="background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-        <h3 style="margin-top: 0; font-size: 1.1em;">研究協力に関するお願い</h3>
-        <p style="font-size: 0.9em; color: #555; line-height: 1.5;">
+    <!-- 【1】同意画面 -->
+    <div id="stepConsent" class="step active">
+      <div style="background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 18px; border-radius: 6px; margin-bottom: 20px;">
+        <h3 style="margin-top: 0;">研究協力に関するお願い</h3>
+        <p style="line-height: 1.6; color: #444;">
           本アンケートでご回答いただいたデータは、卒業研究の分析目的のみに使用し、個人が特定される形で公開されることはありません。
         </p>
         <label style="font-weight: normal; cursor: pointer;">
-          <input type="checkbox" id="consentCheck" style="width: auto;"> 上記の内容に同意して回答する
+          <input type="checkbox" id="consentCheck" style="width: auto; margin-right: 6px;">
+          上記の内容に同意して回答する
         </label>
       </div>
-      
-      <button type="button" id="nextBtn" disabled onclick="goToStep(2)">次へ進む</button>
+      <button type="button" id="consentNextBtn" disabled onclick="showDemographics()">次へ進む</button>
     </div>
 
-    <!-- 【STEP 2】質問画面（年齢・性別） -->
-    <div id="step2" class="step">
-      <!-- ★変更：年齢入力欄 -->
+    <!-- 【2】属性画面（学年・性別） -->
+    <div id="stepDemo" class="step">
       <div class="form-group">
-        <label for="age">年齢</label>
-        <input type="number" id="age" min="0" max="120" placeholder="例: 21" required>
+        <label for="grade">学年</label>
+        <select id="grade" required>
+          <option value="">選択してください</option>
+          <option value="B4">B4</option>
+          <option value="M1">M1</option>
+          <option value="M2">M2</option>
+          <option value="その他">その他</option>
+        </select>
       </div>
-
-      <!-- ★変更：性別選択欄 -->
       <div class="form-group">
         <label for="gender">性別</label>
         <select id="gender" required>
@@ -83,109 +205,282 @@
           <option value="回答しない">回答しない</option>
         </select>
       </div>
-
-      <button type="button" class="btn-secondary" onclick="goToStep(1)">＜ 同意画面に戻る</button>
-      <button type="button" onclick="validateAndNext(2, 3)">次へ進む</button>
+      <button type="button" class="btn-secondary" onclick="showConsent()">＜ 同意画面に戻る</button>
+      <button type="button" onclick="startTrials()">鑑賞アンケートへ進む</button>
     </div>
 
-    <!-- 【STEP 3】質問画面（自由記述） -->
-    <div id="step3" class="step">
-      <div class="form-group">
-        <label for="feedback">ご意見・自由記述</label>
-        <textarea id="feedback" rows="4" required></textarea>
+    <!-- 【3-A】各作品の初期感想ページ（10回） -->
+    <div id="stepImpression" class="step">
+      <div class="trial-layout">
+        <div class="artwork-panel">
+          <img id="impImage" src="" alt="評価対象の絵画">
+        </div>
+        <div>
+          <div class="form-group">
+            <label for="initialImpression">この画像に対する感想を自由に記述してください。</label>
+            <textarea id="initialImpression" rows="8" placeholder="最初に感じたことや印象を入力してください"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" onclick="backFromImpression()">＜ 戻る</button>
+            <button type="button" onclick="goToAiPage()">次へ進む</button>
+          </div>
+        </div>
       </div>
-
-      <button type="button" class="btn-secondary" onclick="goToStep(2)">＜ 属性入力に戻る</button>
-      <button type="submit" id="submitBtn">送信する</button>
     </div>
 
+    <!-- 【3-B】各作品のAI提示＋印象変化度ページ（10回） -->
+    <div id="stepAiRating" class="step">
+      <div class="trial-layout">
+        <div class="artwork-panel">
+          <img id="aiImage" src="" alt="評価対象の絵画">
+        </div>
+        <div>
+          <div class="form-group">
+            <label>先ほどのあなたの感想</label>
+            <div id="prevImpressionBox" class="info-box"></div>
+          </div>
+
+          <div class="form-group">
+            <label>AIの感情判定と根拠文</label>
+            <div id="aiRationaleBox" class="info-box"></div>
+          </div>
+
+          <div class="form-group">
+            <label>印象変化度</label>
+            <div class="scale-wrap">
+              <div class="scale-dots" id="scaleDots"></div>
+              <div class="scale-ends">
+                <span>0</span>
+                <span>5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" onclick="backToImpression()">＜ 感想入力に戻る</button>
+            <button type="button" id="nextOrSubmitBtn" onclick="nextTrialOrSubmit()">次へ進む</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </form>
 
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbxd7RiFBfInPgR0Xvpv8d6qFll1IGl_FeComBHgBuex3QLsjrw7K7NuaJw1bvos48riUQ/exec";
+    const IMAGE_BASE_DIR = "./images/";
 
-    const surveyForm = document.getElementById('surveyForm');
-    const submittedMessage = document.getElementById('submittedMessage');
+    const ARTWORKS = [
+      { id: 1,  csvLine: 6,   artist: "edvard-munch",        file: "edvard-munch_nude-i-1913.jpg", correct: false, expected: "amusement",   predicted: "contentment", reasoning: "The colors are bright and it looks like an abstract image of someone content. It makes me feel at ease." },
+      { id: 2,  csvLine: 9,   artist: "umberto-boccioni",     file: "umberto-boccioni_farmers-at-work-risaiole-1908.jpg", correct: false, expected: "amusement",   predicted: "sadness",     reasoning: "The colors are very muted and it looks like a sad scene. It also has an overall feeling of being chaotic." },
+      { id: 3,  csvLine: 66,  artist: "george-segal",         file: "george-segal_resting-dancer.jpg", correct: true,  expected: "amusement",   predicted: "amusement",   reasoning: "The color scheme and composition are very light and airy which makes me feel amused. It also looks like it could be an abstract representation of a human figure." },
+      { id: 4,  csvLine: 75,  artist: "eric-fischl",          file: "eric-fischl_the-start-of-a-fairy-tale.jpg", correct: false, expected: "amusement",   predicted: "anger",       reasoning: "The colors are very jarring and it looks like an angry scene to me. It doesn't have any clear meaning or purpose which makes me frustrated." },
+      { id: 5,  csvLine: 195, artist: "ivan-bilibin",         file: "ivan-bilibin_ilya-muromets-1902.jpg", correct: true,  expected: "anger",       predicted: "anger",       reasoning: "The colors are very dark and it looks like an angry scene to me. It doesn't have much detail either which makes it more frustrating." },
+      { id: 6,  csvLine: 205, artist: "nicholas-roerich",     file: "nicholas-roerich_himalayas-turquoise-lake-1936.jpg", correct: true,  expected: "awe",         predicted: "awe",         reasoning: "The colors are very bright and it gives off an impression of awe. The composition also looks like something out of a dream." },
+      { id: 7,  csvLine: 302, artist: "gulacsy-lajos",        file: "gulacsy-lajos_emily-1903.jpg", correct: false, expected: "contentment", predicted: "amusement",   reasoning: "The colors are bright and it looks like an interesting composition. It makes me feel amused because of its simplicity." },
+      { id: 8,  csvLine: 399, artist: "aristarkh-lentulov",   file: "aristarkh-lentulov_street-in-sergiev-posad(1).jpg", correct: true,  expected: "contentment", predicted: "contentment", reasoning: "The colors are bright and it looks like an interesting scene. It makes me feel content because of its simplicity." },
+      { id: 9,  csvLine: 573, artist: "edward-ruscha",        file: "edward-ruscha_pay-nothing-until-april-2003.jpg", correct: true,  expected: "excitement",  predicted: "excitement",  reasoning: "The bright colors and bold font make this image feel very exciting to me. It also feels like it has some sort of meaning behind it." },
+      { id: 10, csvLine: 651, artist: "paul-feeley",          file: "paul-feeley_the-other-side-1957.jpg", correct: false, expected: "fear",        predicted: "excitement",  reasoning: "The bright colors and simple shapes are very pleasing to look at. It feels like an exciting image." }
+    ];
 
-    const TOTAL_STEPS = 3;
+    const responses = ARTWORKS.map(art => ({
+      artwork_id: art.id,
+      csv_line: art.csvLine,
+      image_name: art.file,
+      correct: art.correct,
+      expected_emotion: art.expected,
+      predicted_emotion: art.predicted,
+      initial_impression: "",
+      change_score: null
+    }));
 
-    // 画面切り替え関数
-    function goToStep(stepNumber) {
-      document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
-      document.getElementById(`step${stepNumber}`).classList.add('active');
-      
-      const percentage = (stepNumber / TOTAL_STEPS) * 100;
-      document.getElementById('progressBarFill').style.width = `${percentage}%`;
-      document.getElementById('progressText').innerText = `STEP ${stepNumber} / ${TOTAL_STEPS}`;
+    let currentIndex = 0;
+    let currentPhase = "consent"; // "consent" | "demo" | "impression" | "ai"
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    const surveyForm = document.getElementById("surveyForm");
+    const submittedMessage = document.getElementById("submittedMessage");
+    const scaleDotsEl = document.getElementById("scaleDots");
+
+    function initScaleButtons() {
+      scaleDotsEl.innerHTML = "";
+      for (let v = 0; v <= 5; v++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "scale-btn";
+        btn.textContent = String(v);
+        btn.dataset.value = String(v);
+        btn.addEventListener("click", () => {
+          responses[currentIndex].change_score = v;
+          updateScaleSelection();
+        });
+        scaleDotsEl.appendChild(btn);
+      }
     }
 
-    // 入力チェックを行ってから次のステップへ進む関数
-    function validateAndNext(currentStep, nextStepNumber) {
-      const currentStepEl = document.getElementById(`step${currentStep}`);
-      const inputs = currentStepEl.querySelectorAll('select[required], input[required], textarea[required]');
-      
-      let isValid = true;
-      inputs.forEach(input => {
-        if (!input.checkValidity()) {
-          input.reportValidity();
-          isValid = false;
-        }
+    function updateScaleSelection() {
+      const selected = responses[currentIndex].change_score;
+      document.querySelectorAll(".scale-btn").forEach(btn => {
+        btn.classList.toggle("selected", Number(btn.dataset.value) === selected);
       });
+    }
 
-      if (isValid) {
-        goToStep(nextStepNumber);
+    function updateProgressBars() {
+      const overallFill = document.getElementById("overallBarFill");
+      const overallText = document.getElementById("overallProgressText");
+      const trialRow = document.getElementById("trialProgressRow");
+      const trialFill = document.getElementById("trialBarFill");
+      const trialText = document.getElementById("trialProgressText");
+
+      if (currentPhase === "consent") {
+        overallFill.style.width = "33.3%";
+        overallText.textContent = "STEP 1 / 3";
+        trialRow.style.display = "none";
+      } else if (currentPhase === "demo") {
+        overallFill.style.width = "66.6%";
+        overallText.textContent = "STEP 2 / 3";
+        trialRow.style.display = "none";
+      } else {
+        overallFill.style.width = "100%";
+        overallText.textContent = "STEP 3 / 3";
+        trialRow.style.display = "flex";
+        const subStep = currentPhase === "impression" ? 0.5 : 1;
+        const pct = ((currentIndex + subStep) / ARTWORKS.length) * 100;
+        trialFill.style.width = `${pct}%`;
+        trialText.textContent = `作品 ${currentIndex + 1} / ${ARTWORKS.length}`;
       }
     }
 
-    // 同意チェックボックスの制御
-    document.getElementById('consentCheck').addEventListener('change', (e) => {
-      document.getElementById('nextBtn').disabled = !e.target.checked;
-    });
+    function switchStep(id) {
+      document.querySelectorAll(".step").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      updateProgressBars();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    // ページ読み込み時に回答済みか判定
-    window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('has_submitted_survey')) {
-        surveyForm.style.display = 'none';
-        submittedMessage.style.display = 'block';
+    function showConsent() {
+      currentPhase = "consent";
+      switchStep("stepConsent");
+    }
+
+    function showDemographics() {
+      currentPhase = "demo";
+      switchStep("stepDemo");
+    }
+
+    function renderImpressionPage() {
+      const art = ARTWORKS[currentIndex];
+      document.getElementById("impImage").src = IMAGE_BASE_DIR + encodeURIComponent(art.file);
+      document.getElementById("initialImpression").value = responses[currentIndex].initial_impression || "";
+    }
+
+    function startTrials() {
+      const gradeEl = document.getElementById("grade");
+      const genderEl = document.getElementById("gender");
+      if (!gradeEl.checkValidity()) { gradeEl.reportValidity(); return; }
+      if (!genderEl.checkValidity()) { genderEl.reportValidity(); return; }
+
+      currentPhase = "impression";
+      renderImpressionPage();
+      switchStep("stepImpression");
+    }
+
+    function backFromImpression() {
+      responses[currentIndex].initial_impression = document.getElementById("initialImpression").value;
+      if (currentIndex === 0) {
+        showDemographics();
+      } else {
+        currentIndex -= 1;
+        currentPhase = "ai";
+        renderAiPage();
+        switchStep("stepAiRating");
       }
-    });
+    }
 
-    // フォーム送信処理
-    surveyForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    function renderAiPage() {
+      const art = ARTWORKS[currentIndex];
+      const rec = responses[currentIndex];
+      document.getElementById("aiImage").src = IMAGE_BASE_DIR + encodeURIComponent(art.file);
+      document.getElementById("prevImpressionBox").textContent = rec.initial_impression || "（未記入）";
+      document.getElementById("aiRationaleBox").textContent =
+        `感情：${art.predicted}\n根拠文：${art.reasoning}`;
 
-      const submitBtn = document.getElementById('submitBtn');
+      const btn = document.getElementById("nextOrSubmitBtn");
+      btn.textContent = currentIndex === ARTWORKS.length - 1 ? "送信する" : "次の作品へ進む";
+      updateScaleSelection();
+    }
+
+    function goToAiPage() {
+      const impVal = document.getElementById("initialImpression").value.trim();
+      if (!impVal) {
+        alert("感想を入力してください。");
+        return;
+      }
+      responses[currentIndex].initial_impression = document.getElementById("initialImpression").value;
+      currentPhase = "ai";
+      renderAiPage();
+      switchStep("stepAiRating");
+    }
+
+    function backToImpression() {
+      currentPhase = "impression";
+      renderImpressionPage();
+      switchStep("stepImpression");
+    }
+
+    async function nextTrialOrSubmit() {
+      if (responses[currentIndex].change_score === null) {
+        alert("印象変化度（0〜5）を選択してください。");
+        return;
+      }
+      if (currentIndex < ARTWORKS.length - 1) {
+        currentIndex += 1;
+        currentPhase = "impression";
+        renderImpressionPage();
+        switchStep("stepImpression");
+        return;
+      }
+
+      const submitBtn = document.getElementById("nextOrSubmitBtn");
       submitBtn.disabled = true;
-      submitBtn.innerText = "送信中...";
+      submitBtn.textContent = "送信中...";
 
-      // ★送信データを年齢（age）・性別（gender）・自由記述（feedback）に変更
       const payload = {
-        age: document.getElementById('age').value,
-        gender: document.getElementById('gender').value,
-        feedback: document.getElementById('feedback').value
+        grade: document.getElementById("grade").value,
+        gender: document.getElementById("gender").value,
+        responses
       };
 
       try {
         await fetch(GAS_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
 
-        localStorage.setItem('has_submitted_survey', 'true');
-        alert('ご協力ありがとうございました！回答を受け付けました。');
-        
-        surveyForm.style.display = 'none';
-        submittedMessage.style.display = 'block';
-
-      } catch (error) {
-        alert('送信に失敗しました。時間をおいて再度お試しください。');
-        console.error(error);
+        localStorage.setItem("has_submitted_survey", "true");
+        alert("ご協力ありがとうございました！回答を受け付けました。");
+        surveyForm.style.display = "none";
+        submittedMessage.style.display = "block";
+      } catch (err) {
+        alert("送信に失敗しました。時間をおいて再度お試しください。");
+        console.error(err);
         submitBtn.disabled = false;
-        submitBtn.innerText = "送信する";
+        submitBtn.textContent = "送信する";
+      }
+    }
+
+    document.getElementById("consentCheck").addEventListener("change", (e) => {
+      document.getElementById("consentNextBtn").disabled = !e.target.checked;
+    });
+
+    surveyForm.addEventListener("submit", (e) => e.preventDefault());
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initScaleButtons();
+      updateProgressBars();
+      if (localStorage.getItem("has_submitted_survey")) {
+        surveyForm.style.display = "none";
+        submittedMessage.style.display = "block";
       }
     });
   </script>
