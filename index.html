@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>卒業研究アンケート</title>
+  <title>卒業研究アンケート / Graduation Research Survey</title>
   <style>
     body {
       font-family: sans-serif;
-      max-width: 960px;
+      max-width: 980px;
       margin: 30px auto;
       padding: 0 20px;
       color: #222;
@@ -15,6 +15,13 @@
     h2 { margin-bottom: 18px; }
     .form-group { margin-bottom: 20px; }
     label { display: block; margin-bottom: 6px; font-weight: bold; }
+    .en-sub {
+      display: block;
+      font-size: 0.85em;
+      font-weight: normal;
+      color: #555;
+      margin-top: 2px;
+    }
     input, select, textarea, button {
       width: 100%;
       padding: 10px;
@@ -29,6 +36,7 @@
       border: none;
       font-size: 16px;
       cursor: pointer;
+      line-height: 1.35;
     }
     button:disabled { background-color: #ccc; cursor: not-allowed; }
     .btn-secondary { background-color: #6c757d; margin-bottom: 10px; }
@@ -57,9 +65,9 @@
       transition: width 0.25s ease;
     }
     .progress-label {
-      width: 110px;
+      min-width: 190px;
       text-align: right;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
       white-space: nowrap;
     }
@@ -71,16 +79,23 @@
     /* 絵画＋質問の2カラムレイアウト */
     .trial-layout {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 28px;
       align-items: start;
     }
     @media (max-width: 760px) {
       .trial-layout { grid-template-columns: 1fr; }
     }
+    .artwork-panel {
+      position: sticky;
+      top: 20px;
+    }
+    @media (max-width: 760px) {
+      .artwork-panel { position: static; }
+    }
     .artwork-panel img {
       width: 100%;
-      max-height: 440px;
+      max-height: 460px;
       object-fit: contain;
       display: block;
       background: #fafafa;
@@ -90,28 +105,30 @@
       border: 1px solid #444;
       padding: 12px 14px;
       background: #fff;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       line-height: 1.6;
       white-space: pre-wrap;
     }
-    .ai-label {
-      font-weight: bold;
-      margin-bottom: 6px;
-      color: #1f3864;
-    }
 
-    /* 0〜5の丸ボタン尺度 */
-    .scale-wrap { margin-top: 10px; }
+    /* 定量項目ブロック（0〜5の6択） */
+    .rating-card {
+      border: 1px solid #d0d7de;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .scale-wrap { margin-top: 6px; }
     .scale-dots {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin: 12px 0 6px;
+      margin: 10px 0 6px;
     }
     .scale-btn {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       padding: 0;
       background: #2090cc;
@@ -127,10 +144,13 @@
     .scale-ends {
       display: flex;
       justify-content: space-between;
-      font-size: 16px;
+      font-size: 13px;
       font-weight: bold;
-      padding: 0 12px;
+      padding: 0 2px;
+      gap: 12px;
+      color: #333;
     }
+    .scale-ends span:last-child { text-align: right; }
 
     #submittedMessage {
       display: none;
@@ -143,12 +163,15 @@
 </head>
 <body>
 
-  <h2>卒業研究に関するアンケート</h2>
+  <h2>
+    卒業研究に関するアンケート
+    <span class="en-sub">Graduation Research Survey</span>
+  </h2>
 
   <!-- 回答済み表示 -->
   <div id="submittedMessage">
-    <p><strong>ご協力ありがとうございました。</strong></p>
-    <p>この端末からは既に回答が送信されています。</p>
+    <p><strong>ご協力ありがとうございました。<br>Thank you for your cooperation.</strong></p>
+    <p>この端末からは既に回答が送信されています。<br>A response has already been submitted from this device.</p>
   </div>
 
   <form id="surveyForm">
@@ -164,101 +187,200 @@
         <div class="progress-bar-bg">
           <div id="trialBarFill" class="progress-bar-fill"></div>
         </div>
-        <div id="trialProgressText" class="progress-label">作品 1 / 10</div>
+        <div id="trialProgressText" class="progress-label">作品 1 / 10 (Artwork 1 / 10)</div>
       </div>
     </div>
 
     <!-- 【1】同意画面 -->
     <div id="stepConsent" class="step active">
       <div style="background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 18px; border-radius: 6px; margin-bottom: 20px;">
-        <h3 style="margin-top: 0;">研究協力に関するお願い</h3>
+        <h3 style="margin-top: 0;">
+          研究協力に関するお願い
+          <span class="en-sub">Informed Consent for Research Participation</span>
+        </h3>
         <p style="line-height: 1.6; color: #444;">
           本アンケートでご回答いただいたデータは、卒業研究の分析目的のみに使用し、個人が特定される形で公開されることはありません。
+          <span class="en-sub">Data collected in this survey will be used solely for graduation research analysis and will never be published in a way that identifies individuals.</span>
         </p>
         <label style="font-weight: normal; cursor: pointer;">
           <input type="checkbox" id="consentCheck" style="width: auto; margin-right: 6px;">
-          上記の内容に同意して回答する
+          上記の内容に同意して回答する / I agree to the above and proceed
         </label>
       </div>
-      <button type="button" id="consentNextBtn" disabled onclick="showDemographics()">次へ進む</button>
+      <button type="button" id="consentNextBtn" disabled onclick="showDemographics()">
+        次へ進む / Next
+      </button>
     </div>
 
     <!-- 【2】属性画面（学年・性別） -->
     <div id="stepDemo" class="step">
       <div class="form-group">
-        <label for="grade">学年</label>
+        <label for="grade">
+          学年
+          <span class="en-sub">Academic Year / Grade</span>
+        </label>
         <select id="grade" required>
-          <option value="">選択してください</option>
-          <option value="B4">B4</option>
-          <option value="M1">M1</option>
-          <option value="M2">M2</option>
-          <option value="その他">その他</option>
+          <option value="">選択してください / Please select</option>
+          <option value="B4">B4 (4th-year Undergraduate)</option>
+          <option value="M1">M1 (1st-year Master's)</option>
+          <option value="M2">M2 (2nd-year Master's)</option>
+          <option value="その他">その他 / Other</option>
         </select>
       </div>
       <div class="form-group">
-        <label for="gender">性別</label>
+        <label for="gender">
+          性別
+          <span class="en-sub">Gender</span>
+        </label>
         <select id="gender" required>
-          <option value="">選択してください</option>
-          <option value="男性">男性</option>
-          <option value="女性">女性</option>
-          <option value="その他">その他</option>
-          <option value="回答しない">回答しない</option>
+          <option value="">選択してください / Please select</option>
+          <option value="男性">男性 / Male</option>
+          <option value="女性">女性 / Female</option>
+          <option value="その他">その他 / Other</option>
+          <option value="回答しない">回答しない / Prefer not to say</option>
         </select>
       </div>
-      <button type="button" class="btn-secondary" onclick="showConsent()">＜ 同意画面に戻る</button>
-      <button type="button" onclick="startTrials()">鑑賞アンケートへ進む</button>
+      <button type="button" class="btn-secondary" onclick="showConsent()">
+        ＜ 同意画面に戻る / Back to Consent
+      </button>
+      <button type="button" onclick="startTrials()">
+        鑑賞アンケートへ進む / Start Artwork Survey
+      </button>
     </div>
 
     <!-- 【3-A】各作品の初期感想ページ（10回） -->
     <div id="stepImpression" class="step">
       <div class="trial-layout">
         <div class="artwork-panel">
-          <img id="impImage" src="" alt="評価対象の絵画">
+          <img id="impImage" src="" alt="評価対象の絵画 / Artwork under evaluation">
         </div>
         <div>
           <div class="form-group">
-            <label for="initialImpression">この画像に対する感想を自由に記述してください。</label>
-            <textarea id="initialImpression" rows="8" placeholder="最初に感じたことや印象を入力してください"></textarea>
+            <label for="initialImpression">
+              この画像に対する感想を自由に記述してください。
+              <span class="en-sub">Please freely describe your impression of this image.</span>
+            </label>
+            <textarea
+              id="initialImpression"
+              rows="8"
+              placeholder="最初に感じたことや印象を入力してください / Enter your initial feelings or impressions"
+            ></textarea>
           </div>
           <div class="btn-row">
-            <button type="button" class="btn-secondary" onclick="backFromImpression()">＜ 戻る</button>
-            <button type="button" onclick="goToAiPage()">次へ進む</button>
+            <button type="button" class="btn-secondary" onclick="backFromImpression()">
+              ＜ 戻る / Back
+            </button>
+            <button type="button" onclick="goToAiPage()">
+              次へ進む / Next
+            </button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 【3-B】各作品のAI提示＋印象変化度ページ（10回） -->
+    <!-- 【3-B】各作品のAI提示＋定量4項目＋質的記述ページ（10回） -->
     <div id="stepAiRating" class="step">
       <div class="trial-layout">
         <div class="artwork-panel">
-          <img id="aiImage" src="" alt="評価対象の絵画">
+          <img id="aiImage" src="" alt="評価対象の絵画 / Artwork under evaluation">
         </div>
         <div>
           <div class="form-group">
-            <label>先ほどのあなたの感想</label>
+            <label>
+              先ほどのあなたの感想
+              <span class="en-sub">Your Previous Impression</span>
+            </label>
             <div id="prevImpressionBox" class="info-box"></div>
           </div>
 
           <div class="form-group">
-            <label>AIの感情判定と根拠文</label>
+            <label>
+              AIの感情判定と根拠文
+              <span class="en-sub">AI Emotion Prediction &amp; Rationale</span>
+            </label>
             <div id="aiRationaleBox" class="info-box"></div>
           </div>
 
-          <div class="form-group">
-            <label>印象変化度</label>
+          <!-- 定量項目①：印象の変化度 -->
+          <div class="rating-card">
+            <label>
+              印象変化度（0〜5の6段階）
+              <span class="en-sub">Degree of Impression Change (0–5)</span>
+            </label>
             <div class="scale-wrap">
-              <div class="scale-dots" id="scaleDots"></div>
+              <div class="scale-dots" id="scaleDots_change_score"></div>
               <div class="scale-ends">
-                <span>0</span>
-                <span>5</span>
+                <span>0 (変化なし / No change)</span>
+                <span>5 (大きく変化 / Changed greatly)</span>
               </div>
             </div>
           </div>
 
+          <!-- 定量項目②：納得感・妥当性 -->
+          <div class="rating-card">
+            <label>
+              納得感・妥当性：提示された理由文は、この作品の説明として妥当・納得できると感じましたか？
+              <span class="en-sub">Plausibility &amp; Validity: Does the rationale feel appropriate and convincing as an explanation of this artwork?</span>
+            </label>
+            <div class="scale-wrap">
+              <div class="scale-dots" id="scaleDots_plausibility_score"></div>
+              <div class="scale-ends">
+                <span>0 (まったく納得できない / Not at all)</span>
+                <span>5 (非常に納得できる / Completely)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 定量項目③：信頼感・もっともらしさ -->
+          <div class="rating-card">
+            <label>
+              信頼感・もっともらしさ：提示された説明は、信頼できる（もっともらしい）と感じましたか？
+              <span class="en-sub">Trustworthiness &amp; Credibility: Does the presented explanation feel reliable / plausible?</span>
+            </label>
+            <div class="scale-wrap">
+              <div class="scale-dots" id="scaleDots_trust_score"></div>
+              <div class="scale-ends">
+                <span>0 (まったく信頼できない / Not at all)</span>
+                <span>5 (非常にもっともらしい / Very plausible)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 定量項目④：新しい気づき -->
+          <div class="rating-card">
+            <label>
+              新しい気づき：自分では気づかなかった視点や見方を得られましたか？
+              <span class="en-sub">New Insights: Did you gain perspectives or ways of viewing that you hadn't noticed?</span>
+            </label>
+            <div class="scale-wrap">
+              <div class="scale-dots" id="scaleDots_insight_score"></div>
+              <div class="scale-ends">
+                <span>0 (まったく気づきがない / None at all)</span>
+                <span>5 (非常に大きな気づき / Very strong insight)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 質的項目：理由・手がかりの記述欄 -->
+          <div class="form-group">
+            <label for="changeReason">
+              上の「印象変化度」を選んだ理由を教えてください。（どの言葉・表現が気になったか、自分の感じ方とどこが同じ／違ったか など）
+              <span class="en-sub">Why did you choose that degree of impression change? (e.g., which words/expressions stood out, where your feelings matched or differed)</span>
+            </label>
+            <textarea
+              id="changeReason"
+              rows="4"
+              placeholder="理由や気になった表現などを記入してください / Enter your reasons, notable expressions, or differences from your own feelings"
+            ></textarea>
+          </div>
+
           <div class="btn-row">
-            <button type="button" class="btn-secondary" onclick="backToImpression()">＜ 感想入力に戻る</button>
-            <button type="button" id="nextOrSubmitBtn" onclick="nextTrialOrSubmit()">次へ進む</button>
+            <button type="button" class="btn-secondary" onclick="backToImpression()">
+              ＜ 感想入力に戻る / Back to Impression
+            </button>
+            <button type="button" id="nextOrSubmitBtn" onclick="nextTrialOrSubmit()">
+              次へ進む / Next
+            </button>
           </div>
         </div>
       </div>
@@ -282,6 +404,13 @@
       { id: 10, csvLine: 651, artist: "paul-feeley",          file: "paul-feeley_the-other-side-1957.jpg", correct: false, expected: "fear",        predicted: "excitement",  reasoning: "The bright colors and simple shapes are very pleasing to look at. It feels like an exciting image." }
     ];
 
+    const METRIC_KEYS = [
+      "change_score",
+      "plausibility_score",
+      "trust_score",
+      "insight_score"
+    ];
+
     const responses = ARTWORKS.map(art => ({
       artwork_id: art.id,
       csv_line: art.csvLine,
@@ -290,7 +419,11 @@
       expected_emotion: art.expected,
       predicted_emotion: art.predicted,
       initial_impression: "",
-      change_score: null
+      change_score: null,
+      plausibility_score: null,
+      trust_score: null,
+      insight_score: null,
+      change_reason: ""
     }));
 
     let currentIndex = 0;
@@ -298,28 +431,32 @@
 
     const surveyForm = document.getElementById("surveyForm");
     const submittedMessage = document.getElementById("submittedMessage");
-    const scaleDotsEl = document.getElementById("scaleDots");
 
-    function initScaleButtons() {
-      scaleDotsEl.innerHTML = "";
-      for (let v = 0; v <= 5; v++) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "scale-btn";
-        btn.textContent = String(v);
-        btn.dataset.value = String(v);
-        btn.addEventListener("click", () => {
-          responses[currentIndex].change_score = v;
-          updateScaleSelection();
-        });
-        scaleDotsEl.appendChild(btn);
-      }
+    function initAllScaleButtons() {
+      METRIC_KEYS.forEach(key => {
+        const container = document.getElementById(`scaleDots_${key}`);
+        container.innerHTML = "";
+        for (let v = 0; v <= 5; v++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scale-btn";
+          btn.textContent = String(v);
+          btn.dataset.metric = key;
+          btn.dataset.value = String(v);
+          btn.addEventListener("click", () => {
+            responses[currentIndex][key] = v;
+            updateScaleSelection();
+          });
+          container.appendChild(btn);
+        }
+      });
     }
 
     function updateScaleSelection() {
-      const selected = responses[currentIndex].change_score;
+      const rec = responses[currentIndex];
       document.querySelectorAll(".scale-btn").forEach(btn => {
-        btn.classList.toggle("selected", Number(btn.dataset.value) === selected);
+        const metric = btn.dataset.metric;
+        btn.classList.toggle("selected", Number(btn.dataset.value) === rec[metric]);
       });
     }
 
@@ -345,7 +482,7 @@
         const subStep = currentPhase === "impression" ? 0.5 : 1;
         const pct = ((currentIndex + subStep) / ARTWORKS.length) * 100;
         trialFill.style.width = `${pct}%`;
-        trialText.textContent = `作品 ${currentIndex + 1} / ${ARTWORKS.length}`;
+        trialText.textContent = `作品 ${currentIndex + 1} / ${ARTWORKS.length} (Artwork ${currentIndex + 1} / ${ARTWORKS.length})`;
       }
     }
 
@@ -383,6 +520,10 @@
       switchStep("stepImpression");
     }
 
+    function saveCurrentAiDraft() {
+      responses[currentIndex].change_reason = document.getElementById("changeReason").value;
+    }
+
     function backFromImpression() {
       responses[currentIndex].initial_impression = document.getElementById("initialImpression").value;
       if (currentIndex === 0) {
@@ -399,19 +540,22 @@
       const art = ARTWORKS[currentIndex];
       const rec = responses[currentIndex];
       document.getElementById("aiImage").src = IMAGE_BASE_DIR + encodeURIComponent(art.file);
-      document.getElementById("prevImpressionBox").textContent = rec.initial_impression || "（未記入）";
+      document.getElementById("prevImpressionBox").textContent = rec.initial_impression || "（未記入 / Not entered）";
       document.getElementById("aiRationaleBox").textContent =
-        `感情：${art.predicted}\n根拠文：${art.reasoning}`;
+        `感情 / Emotion：${art.predicted}\n根拠文 / Rationale：${art.reasoning}`;
+      document.getElementById("changeReason").value = rec.change_reason || "";
 
       const btn = document.getElementById("nextOrSubmitBtn");
-      btn.textContent = currentIndex === ARTWORKS.length - 1 ? "送信する" : "次の作品へ進む";
+      btn.textContent = currentIndex === ARTWORKS.length - 1
+        ? "送信する / Submit"
+        : "次の作品へ進む / Next Artwork";
       updateScaleSelection();
     }
 
     function goToAiPage() {
       const impVal = document.getElementById("initialImpression").value.trim();
       if (!impVal) {
-        alert("感想を入力してください。");
+        alert("感想を入力してください。\nPlease enter your impression.");
         return;
       }
       responses[currentIndex].initial_impression = document.getElementById("initialImpression").value;
@@ -421,16 +565,37 @@
     }
 
     function backToImpression() {
+      saveCurrentAiDraft();
       currentPhase = "impression";
       renderImpressionPage();
       switchStep("stepImpression");
     }
 
     async function nextTrialOrSubmit() {
-      if (responses[currentIndex].change_score === null) {
-        alert("印象変化度（0〜5）を選択してください。");
+      saveCurrentAiDraft();
+      const rec = responses[currentIndex];
+
+      if (rec.change_score === null) {
+        alert("印象変化度（0〜5）を選択してください。\nPlease select a degree of impression change (0–5).");
         return;
       }
+      if (rec.plausibility_score === null) {
+        alert("納得感・妥当性（0〜5）を選択してください。\nPlease select a plausibility & validity score (0–5).");
+        return;
+      }
+      if (rec.trust_score === null) {
+        alert("信頼感・もっともらしさ（0〜5）を選択してください。\nPlease select a trustworthiness & credibility score (0–5).");
+        return;
+      }
+      if (rec.insight_score === null) {
+        alert("新しい気づき（0〜5）を選択してください。\nPlease select a new insights score (0–5).");
+        return;
+      }
+      if (!rec.change_reason.trim()) {
+        alert("理由・記述欄を入力してください。\nPlease enter your reason or qualitative comment.");
+        return;
+      }
+
       if (currentIndex < ARTWORKS.length - 1) {
         currentIndex += 1;
         currentPhase = "impression";
@@ -441,7 +606,7 @@
 
       const submitBtn = document.getElementById("nextOrSubmitBtn");
       submitBtn.disabled = true;
-      submitBtn.textContent = "送信中...";
+      submitBtn.textContent = "送信中... / Submitting...";
 
       const payload = {
         grade: document.getElementById("grade").value,
@@ -458,14 +623,14 @@
         });
 
         localStorage.setItem("has_submitted_survey", "true");
-        alert("ご協力ありがとうございました！回答を受け付けました。");
+        alert("ご協力ありがとうございました！回答を受け付けました。\nThank you for your cooperation! Your response has been submitted.");
         surveyForm.style.display = "none";
         submittedMessage.style.display = "block";
       } catch (err) {
-        alert("送信に失敗しました。時間をおいて再度お試しください。");
+        alert("送信に失敗しました。時間をおいて再度お試しください。\nSubmission failed. Please try again later.");
         console.error(err);
         submitBtn.disabled = false;
-        submitBtn.textContent = "送信する";
+        submitBtn.textContent = "送信する / Submit";
       }
     }
 
@@ -476,7 +641,7 @@
     surveyForm.addEventListener("submit", (e) => e.preventDefault());
 
     window.addEventListener("DOMContentLoaded", () => {
-      initScaleButtons();
+      initAllScaleButtons();
       updateProgressBars();
       if (localStorage.getItem("has_submitted_survey")) {
         surveyForm.style.display = "none";
